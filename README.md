@@ -121,6 +121,10 @@ toolchain with the independent kernels NanoDa and con-ron, as Palomar does.
 Versions: Lean 4.35.0 (`leanprover/lean4:v4.35.0`); Mathlib tag `v4.35.0`, commit
 `56a005855ea17e0b0958f73ec801ae140b0a1679`, with the dependency pins in `lake-manifest.json`.
 
+## Contact
+
+Alexandra Zhuravlyova, alexa.zhuravl@gmail.com
+
 ## Licence
 
 Apache-2.0; see [LICENSE](LICENSE).
