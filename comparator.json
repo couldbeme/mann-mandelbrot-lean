@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "MannMandelbrot.homogeneity",
+    "MannMandelbrot.area_scaling",
+    "MannMandelbrot.discontinuous_on_switching_line",
+    "MannMandelbrot.not_topologically_conjugate",
+    "MannMandelbrot.invariant_interval_iff",
+    "MannMandelbrot.vertex_orbit_bounded_iff",
+    "MannMandelbrot.orbit_zero_bounded_set_eq_iff",
+    "MannMandelbrot.orbit_zero_least_parameter"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"]
+}

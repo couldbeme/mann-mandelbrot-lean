@@ -1,0 +1,171 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: "A sign-switched Mann–Mandelbrot family: exact homogeneity, non-conjugacy and exact real bounded sets"
+  description: >-
+    The map F(z) = z + η(d)·d with d = z² + c − z is the Mann iteration of z² + c when the step size η is
+    constant. Here the step size switches between two values η₊ and η₋ according to the sign of
+    Re(e^{−iθ} d), so F is discontinuous. The formalization proves, for the parameter set P of c whose orbit from
+    a given start stays bounded: exact homogeneity of the two-rate family (scaling both rates by a real k ≠ 0
+    maps P, from a start of the form 1/2 + w/k, onto its image under c ↦ 1/4 + (c − 1/4)/k², for every
+    switching rule that depends on d only through its direction, so areas scale by k⁻⁴); discontinuity of F on
+    the switching line and the absence of any topological conjugacy of F to a continuous map, for every c and θ
+    when η₊ ≠ η₋; and, on the real line with θ = 0, the invariant-interval criterion s ≤ s* that defines
+    c_min = 1/4 − (s*)²/4, the exact set of real c for which the orbit of the vertex (η₋ − 1)/(2η₋) of the
+    η₋ branch is bounded, the exact condition (η₋ = 1 and η₊ ≤ 2) under which the bounded set of the orbit of 0
+    is [c_min, 1/4], and an explicit least parameter c₁ with bounded orbit of 0, which lies below c_min whenever
+    η₋ ≠ 1. The statements are those of the accompanying preprint (Zenodo, doi:10.5281/zenodo.24477797); the Lean
+    development was first released as doi:10.5281/zenodo.24477793 and is ported here to Lean's module system.
+  authors:
+    - "Alexandra Zhuravlyova"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Alexandra Zhuravlyova"
+
+classification:
+  arxiv: ["math.DS"]
+  msc2020: ["37F46", "37E05", "47J26"]
+
+sources:
+  - title: "A sign-switched Mann–Mandelbrot family"
+    authors:
+      - "Alexandra Zhuravlyova"
+    id: "doi:10.5281/zenodo.24477797"
+    type: "paper"
+    location: "https://doi.org/10.5281/zenodo.24477797"
+    relationship: "formalizes"
+    note: >-
+      Preprint, version 1 (November 2026). The compared theorems formalize Theorem 4.2(1) and (3), Theorem 5.1(1)
+      and (3), Theorem 6.1(3), Theorem 8.1, Theorem 8.4(1) and (2) and Theorem 8.5(1) of version 1; FIDELITY.md
+      gives the correspondence. A second version of the preprint is in preparation and leaves these statements
+      unchanged. The preprint and the Lean development were written with substantial help from Anthropic's Claude
+      models; no human specialist has reviewed them.
+    author_endorsement: "participated"
+  - title: "Quasiregular mappings of polynomial type in ℝ²"
+    authors:
+      - "Alastair Fletcher"
+      - "Dan Goodman"
+    id: "doi:10.1090/S1088-4173-2010-00219-5"
+    type: "paper"
+    location: "Conform. Geom. Dyn. 14 (2010) 322–336; arXiv:1006.0622"
+    relationship: "background"
+    note: >-
+      Nearest family found in the literature: the (K, θ)-Mandelbrot set, a non-holomorphic, direction-dependent
+      escape-time parameter set for a degree-two map. Their stretch is continuous and their parameter set is compact; the map studied here is
+      discontinuous.
+    author_endorsement: "not-contacted"
+
+related_formalizations:
+  - id: "doi:10.5281/zenodo.24477793"
+    relationship: "adapts"
+    note: >-
+      eta-fractal-lean, the Lean archive released with the preprint. This repository contains the same fourteen
+      modules with identical proof text, ported to Lean's module system (header `module`, `public import`,
+      `@[expose] public section`), plus Challenge.lean, Solution.lean and the Palomar metadata.
+  - id: "https://github.com/girving/ray"
+    relationship: "other"
+    note: >-
+      Formal complex dynamics in Lean 4 (G. Irving), including connectedness of the Mandelbrot set. Not used
+      here; the Mandelbrot set is not part of the compared statements.
+  - id: "arXiv:2602.17064"
+    relationship: "independent"
+    note: >-
+      Bai, Li, Yu and Liang formalize Krasnosel'skii–Mann and Halpern iterations of nonexpansive operators on
+      real Hilbert spaces in Lean 4; a different setting (operator fixed-point theory, not parameter sets of a
+      complex quadratic map).
+
+status:
+  scope: >-
+    Compared (comparator.json): eight theorems of the preprint, listed in FIDELITY.md, all fully proved. The
+    development proves further results of the preprint (equal-rate conjugacy, stability and dominance on the real
+    line, lemmas for open problems OP1 to OP5) that are not compared. Not formalized: every statement the
+    preprint proves on paper, by interval-arithmetic certificate or numerically, among them the measure-zero and
+    Cantor-set statements for the exceptional set below c_min, the non-closedness and disconnected closures of P,
+    the Hausdorff dimension 2 of the boundary of P, and the complex-scale form of homogeneity.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: []
+
+automation:
+  methods:
+    - method: "other"
+      models: ["Claude Opus family", "Claude Sonnet family"]
+      framework: "Claude Code"
+      tool_setup: >-
+        AI-assisted: Claude models working through Claude Code wrote the Lean development, the port to the module
+        system and Challenge.lean, and ran the builds, axiom audits and Comparator.
+      cost:
+        wall_time: "not tracked"
+        spend_usd: "subscription-based"
+        hardware: "not recorded"
+      prompting_notes: "n/a"
+  spend_usd: "subscription-based"
+  notes: >-
+    The results, proofs and Lean development were produced with substantial help from Anthropic's Claude models
+    (Opus family for the mathematics and the Lean proofs, Sonnet family for routine packaging), under the direction
+    of the responsible maintainer, who takes responsibility for the content. Independent model instances with
+    fresh context read each Lean statement of the original development against the preprint.
+
+fidelity:
+  divergences: >-
+    None known in the compared statements. Invariant-interval criterion: stated in the coordinate s ≥ 0 with
+    c = (1 − s²)/4, which is how the preprint states it. Least parameter: the conjunction of Theorem 8.5(1) and
+    the inequality of Theorem 8.4(1). FIDELITY.md traces every definition and theorem to the preprint.
+
+review:
+  status: "reviewed by independent AI model instances; not reviewed by a human specialist"
+  reviewers:
+    - "independent Claude model instances (statements of the original development read against the preprint)"
+  notes: >-
+    Not reviewed by a human specialist. The statements of the original development were read against the
+    preprint by independent model instances with fresh context; Challenge.lean of this repository has not yet been
+    reviewed independently.
+
+alignment:
+  namespace: "MannMandelbrot"
+  statements:
+    - source: "Theorem 4.2(1)"
+      lean: "MannMandelbrot.homogeneity"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.Asym.scale_eq."
+    - source: "Theorem 4.2(3)"
+      lean: "MannMandelbrot.area_scaling"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.Asym.area_scale; Lebesgue measure on ℂ."
+    - source: "Theorem 5.1(1)"
+      lean: "MannMandelbrot.discontinuous_on_switching_line"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.Disc.not_continuousAt."
+    - source: "Theorem 5.1(3)"
+      lean: "MannMandelbrot.not_topologically_conjugate"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.Disc.not_topologically_conjugate."
+    - source: "Theorem 6.1(3)"
+      lean: "MannMandelbrot.invariant_interval_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.OneD.inv_iff; coordinate s with c = (1 − s²)/4."
+    - source: "Theorem 8.1"
+      lean: "MannMandelbrot.vertex_orbit_bounded_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.OneD.vertex_bdd_iff_c."
+    - source: "Theorem 8.4(2)"
+      lean: "MannMandelbrot.orbit_zero_bounded_set_eq_iff"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.OneD.op1_iff."
+    - source: "Theorems 8.4(1) and 8.5(1)"
+      lean: "MannMandelbrot.orbit_zero_least_parameter"
+      module: "Challenge"
+      status: "proved"
+      note: "From EtaFractal.OneD.c1_isLeast and EtaFractal.OneD.c1_lt_cmin."
+
+acknowledgements: >-
+  Mathlib and Lean 4. scripts/check-lean-sources.py and scripts/verify-comparator.sh are copied from the Palomar
+  template repository (Apache-2.0).

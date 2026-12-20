@@ -1,0 +1,26 @@
+name: lean
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      # leanprover/lean-action v1.6.2, pinned by commit
+      - uses: leanprover/lean-action@24581d74d674803a25a81b10b059c5c0cdd344c6
+
+      - name: Axiom audit
+        run: |
+          set -eu
+          lake env lean Axioms.lean | tee axioms.out
+          expected=$(grep -c '^#print axioms' Axioms.lean)
+          got=$(grep -c "depends on axioms: \[propext, Classical.choice, Quot.sound\]\$" axioms.out)
+          none=$(grep -c "does not depend on any axioms" axioms.out || true)
+          total=$(wc -l < axioms.out)
+          echo "expected=$expected standard=$got none=$none lines=$total"
+          if grep -q sorryAx axioms.out; then echo "sorryAx found"; exit 1; fi
+          [ $((got + none)) -eq "$expected" ] && [ "$total" -eq "$expected" ]
