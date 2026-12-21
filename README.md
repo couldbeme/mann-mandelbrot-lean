@@ -1,5 +1,7 @@
 # A sign-switched Mann–Mandelbrot family: Lean 4 formalization
 
+[![Palomar](https://data.palomar-registry.org/badges/PALOMAR-2026-12-21-000064.svg)](https://palomar-registry.org/entry.html?id=PALOMAR-2026-12-21-000064)
+
 For `c ∈ ℂ` and two step sizes `η₊, η₋` consider
 
     F(z) = z + η(d)·d,   d = z² + c − z,   η(d) = η₊ if Re(e^{−iθ} d) ≥ 0, and η₋ otherwise,
